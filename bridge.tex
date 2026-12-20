@@ -13,9 +13,10 @@ isotopy to a round circle (\texttt{round\_statement}). The proof derives
 \texttt{Diao.ropelength} and \texttt{Diao.no\_superlinear} from
 \texttt{Material.opening} in \texttt{Encore.lean}, using only the three
 standard foundational axioms \texttt{propext}, \texttt{Classical.choice},
-and \texttt{Quot.sound}, as accepted by \texttt{lake -{}-wfail build Diao.Encore Diao}
-(12,821 jobs). A full clean rebuild and external kernel replay of the final
-export remain pending. The earlier alternative \texttt{Paving} outlined in
+and \texttt{Quot.sound}, verified on 20 December 2026 by a clean rebuild of all 285 modules
+(12,821 Lake jobs, warnings treated as errors) and an independent
+fresh-export replay in \texttt{nanoda\_bin} 0.4.31 (81,925 declarations,
+zero errors, export SHA-256 \texttt{a8f09f87\ldots d4f82c1}). The earlier alternative \texttt{Paving} outlined in
 Section~\ref{sec:premise} is unproved in Lean and is not imported by
 \texttt{Diao.lean} or used in any theorem. Independent human peer review
 is pending.

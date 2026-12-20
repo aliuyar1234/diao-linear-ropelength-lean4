@@ -31,10 +31,12 @@ All definitions live in genuine Euclidean three-space (`Space := EuclideanSpace 
 
 ## Verification Status
 
-- **Lean 4.37.0 build:** `lake --wfail build Diao.Encore Diao` completed cleanly across **285 Lean files (36,991 lines)** in 12,821 jobs with zero warnings and zero forbidden tokens (`sorry`, `admit`, `axiom`, `opaque`, `native_decide`, etc.).
-- **Axioms:** `#print axioms` on `Diao.packing`, `Diao.thick_representatives`, `Diao.linear_bound`, `Diao.ropelength`, and `Diao.no_superlinear` depends exclusively on `[propext, Classical.choice, Quot.sound]`.
-- **Architecture note:** `Diao.lean` derives the main theorems unconditionally via `Material.opening` in [`Diao/Encore.lean`](Diao/Encore.lean) (using a thickened diagram and a rigid-germ invariance-of-domain ambient isotopy argument, avoiding 3D Schoenflies). The earlier alternative file `Diao/Paving.lean` is not imported by `Diao.lean` and is not a premise of any theorem.
-- **Pending checks:** Independent clean rebuild, fresh-kernel / multi-checker export replay (`leanchecker --fresh`, `nanoda_bin`, `lean4lean`) of the final export, and independent human peer review are pending. (An earlier intermediate lemma export passed all six external checkers: `leanchecker`, `leanchecker-paranoid`, `nanoda_bin`, `lean4lean`, `con-leche`, and `con-ron`.)
+See [VERIFICATION.md](VERIFICATION.md) for the complete verification report, run digests, reproduction commands, and definition-by-definition comparison with Diao (2013), Diao–Ernst–Pór–Ziegler (2019), and Klotz (2026).
+
+- **Clean Lean 4.37.0 rebuild:** After `lake clean diao`, `lake --no-cache --wfail --no-ansi build Diao` rebuilt all 284 modules of `Diao` (12,821 Lake jobs) and `Diao.Paving` rebuilt the remaining module — **285 Lean files (36,991 lines)**, exit 0, zero warnings, zero forbidden tokens (`sorry`, `admit`, `axiom`, `opaque`, `native_decide`, etc.).
+- **Independent external kernel replay (Nanoda 0.4.31):** `lean4export` 3.1.0 exported `Diao.ropelength` and its full dependency cone (`690,562,393` bytes, `12,788,024` lines, SHA-256 `a8f09f8704bb34f4004c20f14a46c29fee5c5aefb2577933295cfc063d4f82c1`). `nanoda_bin` 0.4.31 printed `Diao.ropelength` with `C : Real` outside `forall (K : Set Diao.Space)`, reported **`Checked 81925 declarations with no errors`**, and exited 0 with unpermitted axioms configured as hard errors.
+- **Axioms:** Exclusively `[propext, Classical.choice, Quot.sound]` — zero `sorryAx`, zero `Lean.trustCompiler`.
+- **Architecture & scope:** `Diao.lean` derives the main theorems unconditionally via `Material.opening` in [`Diao/Encore.lean`](Diao/Encore.lean) (thickened diagram + rigid-germ invariance-of-domain ambient isotopy, avoiding 3D Schoenflies). The unused file `Diao/Paving.lean` is not imported by `Diao.lean` and does not appear in the Nanoda export. Uses the requested $C^{1,1}$ normal-tube and regular polygonal crossing-number definitions (no separate equivalence to $C^\infty$-only definitions is formalized; links are not addressed). Independent human peer review is pending.
 
 ## Reproducing the Build and Verification
 

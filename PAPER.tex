@@ -49,7 +49,7 @@ without an accumulating scale factor.
 \noindent\small\textbf{MSC 2020.} 57K10, 53A04, 57M15. \quad
 \textbf{Keywords.} Ropelength, crossing number, geometric knot theory, folded disk boundaries, simple cycle separator.\par
 \noindent\textbf{Preprint and Lean sources.} \href{https://doi.org/10.5281/zenodo.25455414}{doi:\nolinkurl{10.5281/zenodo.25455414}} \quad $\cdot$ \quad \href{https://github.com/aliuyar1234/diao-linear-ropelength-lean4}{Lean 4 repository}.\par
-\noindent\textbf{Status.} Lean~4.37.0 verifies Theorem~\ref{thm:main} unconditionally across 285 modules (36,991 lines) using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, accepted by \texttt{lake -{}-wfail build Diao.Encore Diao} (Section~\ref{sec:formal}); independent clean rebuild and external kernel replay of the final export are pending. An AI coding agent operated by Ali Uyar assisted with the mathematical argument, Lean~4 formalization, testing, and exposition. Independent human peer review is pending.\par\normalsize
+\noindent\textbf{Status.} Lean~4.37.0 verifies Theorem~\ref{thm:main} unconditionally across 285 modules (36,991 lines) using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, confirmed by a clean rebuild of all 285 modules (12,821 Lake jobs) and an independent fresh-export replay in \texttt{nanoda\_bin} 0.4.31 (81,925 declarations, zero errors; Section~\ref{sec:formal}). An AI coding agent operated by Ali Uyar assisted with the mathematical argument, Lean~4 formalization, testing, and exposition. Independent human peer review is pending.\par\normalsize
 
 \section{Statement and strategy}
 
