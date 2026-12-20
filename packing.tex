@@ -1,0 +1,234 @@
+\section{A linear volume budget}\label{sec:packing}
+
+Call a compact polygonal arc \emph{directed} with constant $0<a\le1$
+if its oriented unit tangent has dot product at least $a$ with one
+fixed unit vector $e$ almost everywhere. Reversing the arc just changes
+$e$ to $-e$. Here is the local condition we use on the resolved strands:
+\begin{quote}
+\textup{(S)} For every strand point $P$, all the strand points in the
+open ball $B(P,\delta)$ belong to a single directed subarc of the strands.
+\end{quote}
+The subarc may leave the ball. Its projection along $e$ increases by at
+least $a$ times arclength, so the condition controls both short chords
+and local turns. We also require that within distance $3\delta$ of the
+boundary of a box
+the only parts of the ball are the product collars at the windows, the
+only strands there are their normal segments, and the protected crossing
+balls stay farther away. Call this the boundary condition. We take the
+constants uniform over all capacities.
+
+\begin{proposition}\label{prop:packing}
+There exist $A\ge1$, $a,\delta>0$ such that any piece of capacity
+$m\ge1$ has a realization as in Section~\ref{sec:windows}, satisfying
+\textup{(S)} and the boundary condition, in any rectangular
+box of aspect ratio at most 8 and volume at least
+\[
+       A V(m),\qquad V(m)=m(1-\tfrac12 m^{-1/168}).
+\]
+Here the aspect ratio is the longest side divided by the shortest. We
+can specify the standard outside arrangement of Section~\ref{sec:route}
+on any face.
+\end{proposition}
+
+\subsection{Paying for the gaps}
+
+Choose the cut of Lemma~\ref{lem:sep}. For sufficiently large $m$ set
+$m_i=\max(w_i,m/4)$, so
+\begin{equation}\label{eq:child}
+ m/4\le m_i\le 3m/4,\qquad m_1+m_2\le m+2E m^{83/84}.
+\end{equation}
+If padding occurs on either side, the sum is at most $m$ by the upper
+bound on the other side. The upper bound follows from $W_i\le2m/3$
+and $E m^{-1/84}\le1/12$ for large $m$. In particular both child
+capacities are then at least 1.
+
+Let $\theta=m^{-1/42}$ and $\lambda=((4/3)^{1/168}-1)/2>0$. Since
+$m_i^{-1/168}\ge (4/3)^{1/168}m^{-1/168}$,
+\begin{align}
+ V(m_1)+V(m_2)
+ &\le (m+2E m^{83/84})
+       \big(1-\tfrac12(4/3)^{1/168}m^{-1/168}\big)\notag\\
+ &\le V(m)-\lambda m^{167/168}+2E m^{83/84}\notag\\
+ &\le (1-8\theta)V(m).\label{eq:pay}
+\end{align}
+The factor in parentheses on the first line is positive; the last
+line holds eventually since $83/84<167/168$ and $1-1/42<167/168$.
+The small subtraction in $V$ gives more volume per unit of capacity
+at a parent than at its children. It pays for all levels at once.
+
+Let $X$ be a longest box dimension, along $x$, and $Y,Z$ the others.
+Reserve slabs of thickness $\theta$ times the corresponding dimension
+at \emph{each} outside face. Inside, leave another gap of length
+$2\theta X$ in the $x$ direction. Split the remaining length
+$(1-4\theta)X$ in proportions $m_i/(m_1+m_2)$, one child on each side
+of the gap. Both children have transverse dimensions $(1-2\theta)Y$
+and $(1-2\theta)Z$. The available volume fraction is
+$(1-4\theta)(1-2\theta)^2\ge1-8\theta$.
+To verify \emph{individual} volumes, not just the sum, put
+$b_m=1-\frac12(4/3)^{1/168}m^{-1/168}$. The computation in
+\eqref{eq:pay} bounds $(m_1+m_2)b_m$ by $(1-8\theta)V(m)$, while
+$V(m_i)\le m_i b_m$. This gives at least $A V(m_i)$ to child $i$.
+
+For $\theta\le1/8$, each new $x$ length is between $X/8$ and
+$(1-2\theta)X$ by \eqref{eq:child}. The two transverse dimensions
+shrink by the same factor, so the aspect ratio stays at most 8.
+Each parent dimension is at least $(m/128)^{1/3}$, as $A\ge1$ and
+$V(m)\ge m/2$. In particular, with the $D$ of Section~\ref{sec:route},
+\begin{equation}\label{eq:gap}
+ D=O(m^{25/84}),\qquad
+ \theta\min(X,Y,Z)\ge 128^{-1/3}m^{26/84}\ge1000D
+\end{equation}
+for all sufficiently large $m$. Fix an absolute threshold $M$ so all
+these requirements hold for $m\ge M$. This choice does not use $A$.
+
+\subsection{Base pieces}
+
+For $1\le m<M$ there are only finitely many types up to oriented
+homeomorphism and relabeling. Indeed the subdivided, triangulated
+graphs in Lemma~\ref{lem:sep} have bounded size. There are finitely many
+combinatorial triangulations with distinguished subgraphs, vertices and
+overpasses, and restoring the disks adds just the incidences in order.
+This also takes care of disconnected diagrams and isolated windows.
+There are only finitely many $R=\lceil m^{2/7}\rceil$, so the required
+outside arrangements have finitely many metric templates.
+
+For each template take a low rectangular solid below the designated
+face, with a disjoint vertical column over each window footprint up
+to that face. Keep its other sides inside the box. Use a PL
+identification of the abstract sphere with the boundary of this ball,
+carrying the window disks and marked ends as prescribed. Such an
+identification exists: disjoint labeled disks on a sphere can be
+matched by an oriented PL homeomorphism, with prescribed compatible
+maps on their rims, by cutting the complement along arcs to a disk
+and extending the boundary map. Use collars to put vertical end pieces
+on the columns, and place crossings in disjoint small flat patches
+away from the windows. In each patch use straight transverse segments
+and make the indicated local resolution in a small ball meeting no
+other part of the carrier. The resolved arcs form an embedded finite
+polygonal 1-manifold. For any such template each point has a ball in
+which all strand points lie on one segment or two consecutive segments.
+These form a directed arc: at a corner take the bisector of the two
+successive directions, which are not opposite. The balls with radii
+halved still cover the strands; take a finite subcover and choose $\delta$
+below its smallest radius. This gives (S). Take minima over all templates,
+including a positive product depth at the boundary, and require $3\delta$
+to be smaller than that depth. By increasing $A$ once, every required
+box can contain its template, translated to the middle of the designated
+face, with spare room on all other sides.
+
+\subsection{Sending the output to a prescribed face}
+
+For $m\ge M$ use the two child realizations with their windows facing
+the gap. Place the origin at the center of the gap. The two face centers
+are now $(\pm G,0,0)$ with $G=\theta X$. Join as in
+Section~\ref{sec:route}. Only the outside row needs to be brought to the
+prescribed face. Here are details because the cut is not in general
+centered in the parent and may be parallel to that face.
+
+If the specified face is transverse to a coordinate other than $x$,
+call its outward direction $+z$. Otherwise choose either transverse
+axis as $+z$. Let $z=Z/2$ be the top, $x=x_0$ the $x$ coordinate of the
+parent center. For the journey of the row along coordinate directions,
+carry all disks together inside transverse half-width $D$. Use miters
+as in \eqref{eq:miter} at centerline corners with arms cut at $10D$.
+Set $z_*=Z/2-500D$. Write $X_1,X_2$ for the child lengths. The outer
+$x$ faces have coordinates $-(X_1+2G)$ and $X_2+2G$, so
+$x_0=(X_2-X_1)/2$ and $|x_0|\le X/4$.
+
+\begin{itemize}
+\item For output at the top, go up from $(x,z)=(0,50D)$, across at
+$z=z_*$ to $x=x_0$, and up to the face. If $|x_0|\le100D$, instead
+translate the row by $x_0$ linearly while rising from $z_*-100D$ to
+$z_*$; no short horizontal run is needed.
+\item For output on an $x$ face at $x=x_f$ with outward sign $\sigma$,
+go up to $z_*$, across to $x=x_f-\sigma500D$, down to $z=0$, and
+outwards to the face. The vertical centerline is in the reserved side
+slab, at distance $G-500D\ge500D$ from the child's outer face plane.
+The run across the top has length at least $X/8+2G-500D$.
+\end{itemize}
+
+By \eqref{eq:gap}, $z_*\ge3500D$ and the bottom of the horizontal run,
+even with the alternative translation, is at least $399D$ above both
+child boxes. The first rise is in $|x|\le D$, in the gap, and the
+initial join and transfers have finished well below $50D$. Each turn
+deviates transversely by at most $D$ from its runs. Nonconsecutive runs
+are separated by more than $10D$; consecutive ones outside the miter
+are separated by the $10D$ arm cuts. The translation alternative is a
+single axial prism, with transverse speed at most 1.
+
+If necessary in the last straight run, rotate the line of sites
+by at most two quarter turns. In each, linearly interpolate each center
+to its quarter-turned position over axial length $D$, keeping the disks
+parallel. Distances of centers shrink by at most a factor $\sqrt2$
+because $(1-s)^2+s^2\ge1/2$ for $0\le s\le1$. Use parallel conversions
+of length $10L$ for the specified final profiles, and straight ends.
+All this fits in the last $100D$. We recover the required boundary
+condition with at least unit clearance, except of course for the
+intended terminal collars. This procedure does not rescale a child.
+
+\subsection{Uniform local estimates and the induction}
+
+We verify the uniformity of (S). In every straight transfer or
+conversion the tracked points are functions $P_j(s)$ of axial level,
+with a universal Lipschitz bound $U=64$ and same-level separation
+$b_0=1/2$. Indeed Lemma~\ref{lem:convert} gives this speed bound,
+the translations move by at most $10D$ per axial length $D$, and
+the quarter turns by at most $2D$ per axial length $D$.
+This holds jointly for simultaneous operations: small disks use half-width
+at most $2L$ and have site spacings at least $20L$ in a separating
+coordinate. For quarter turns the Euclidean center distances are at
+least $100L/\sqrt2$ and the disk radii at most $2\sqrt2 L$.
+The full three-dimensional distance between tracks $j\ne k$ is at least
+$b_0/(1+U)$, since
+\[
+ b_0\le |P_j(s)-P_k(t)|+U|s-t|.
+\]
+Along one track the unit tangent has axial component at least
+$(1+U^2)^{-1/2}$ up to orientation. Thus the tracks are directed and
+separated throughout a prism.
+At miters and in the central join the label projection and bisector
+estimates of Section~\ref{sec:connector} give the same conclusion, with
+projection at least $1/\sqrt2$ and separation at least $1/2$ in the
+sup norm. In particular they apply across the two arms of a bend.
+
+For clarity, to pass between these local checks one can cut the
+straight runs in their product portions. On either side of every
+such transverse section keep a straight portion of length at least
+1. The following checks apply to the full solids, including their rims.
+\begin{itemize}
+\item In $25D\le|x|\le G$, below the outer routing, there is just
+      the incoming family on the corresponding side of the gap.
+      At $|x|=25D$ it separates into the
+      end product in $|y|\le 2D$ and bypasses in $|y|\ge 3D+98L$.
+      The latter have $y$-spacings at least $100L$ between sites,
+      including through their bends. The end products lie in $|x|\ge D$
+      and meet the central ball precisely at $|x|=D$.
+\item From $z=H$ to $z=50D$ the output family lies in $|x|<D/2$.
+      Below it the bare roof stops at $4R$, and the horizontal bypass
+      arms at $2L$. Only the raised disks and the vertical bypasses
+      reach the output, in straight collars with the stated site
+      spacing. In particular the end conversions can rise above $H$
+      without hitting the output.
+\item The initial transfers and end products lie below $6D$ in $z$.
+      Above $50D$ the outer routing has the clearances just computed;
+      where it descends again, it stays in the outside slab beyond a
+      child. The two interfaces of a miter are separated by at least
+      $10D-D$ in the outer routing and $10L-2L$ on a bypass.
+\end{itemize}
+Thus different operations come within unit distance only at their
+continuation sections or in the simultaneous families already checked.
+
+Choose $a$ below the base and projection bounds, and $\delta$ below
+the base bounds, $1/4$ and $b_0/(1+U)$. If a ball $B(P,\delta)$ sees
+strands on both sides of a continuation section, all these points are
+within $2\delta$ of the section. They lie on the same straight segment
+through it, since the continued marks are spaced by at least $1/2$.
+This also applies at a child interface: the only new work within
+$2\delta$ of the child box is straight extension of its windows, and
+the boundary condition supplies the matching straight portions inside.
+Otherwise all the points are in one of the checked operations, or in
+one child, whose directed subarcs are retained intact. This proves (S)
+without any loss in $a$ or $\delta$ at a recursive step. The ball and diagram
+assertions follow from the gluing in Section~\ref{sec:route}. Since
+capacities decrease by a factor at most $3/4$, this proves
+Proposition~\ref{prop:packing} by finite recursion.\hfill$\square$

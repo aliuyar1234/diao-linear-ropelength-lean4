@@ -1,0 +1,210 @@
+\section{A ball joining the two new windows}\label{sec:connector}
+
+We now build the annulus of Lemma~\ref{lem:join} as part of the boundary
+of an explicit solid. This is where preserving only the order at each
+individual crossing would be insufficient. We need both ends of every
+ordinary interval to match, and the split intervals to lead out as disks.
+
+Suppose the two new windows and each of the $t$ split windows have at
+most $R^2$ ends apiece. In the parent with $h\ge t$ put
+\[
+            L=1000R,\qquad D=1000(h+2)L,\qquad H=100L.
+\]
+Use right-handed coordinates $(x,y,z)$, with the child on the left of
+the directed cut placed on the negative $x$ side (end $A$) and the other
+on the positive side (end $B$). The roof will be oriented by $dx\wedge dy$,
+so the left of the cut read along $+y$ is indeed the negative $x$ side.
+Index $2t+1$ disjoint slots along $y$ by $j=0,\ldots,2t$, with centers
+$y_j=100L(j-t)$ and intervals $J_j=[y_j-L,y_j+L]$. Use even slots for
+ordinary intervals and odd ones for split intervals, in the reading
+order in Section~\ref{sec:cuts}. All slots lie inside $|y|<D/2$.
+
+\subsection{A roof with one raised disk per split interval}
+
+Start with two profiles $f_-(y),f_+(y)$ in these slots. For an ordinary
+slot use identical profiles on both sides for the common list. For a
+split slot each side uses its own list. The coordinate $s$ in
+\eqref{eq:row} is here increasing $y$ on both sides. Use zero away
+from the slots. All heights are between 0 and $4R$.
+
+Over the square $|x|,|y|\le D$ take the solid between $z=-2D$ and
+a continuous PL roof $z=g(x,y)$. Use $g=f_-$ for $x\le-L/2$ and
+$g=f_+$ for $x\ge L/2$. Interpolate in the middle strip by triangulating
+between the two profile graphs in the domain, using their common
+subdivision in $y$. Where the profiles coincide throughout a slot this
+just gives a constant-in-$x$ roof. The two whole faces $x=\pm D$ are the
+disks $A,B$ of the join, squares of half-side $D$ centered at
+$(y,z)=(0,-D)$ with one profiled side each.
+
+For each odd $j$ let
+\begin{equation}\label{eq:foot}
+    F_j=\{(x,y): y\in J_j,\quad -L-f_-(y)\le x\le L+f_+(y)\}.
+\end{equation}
+Over $F_j$ add the solid from the roof up to $z=H$. This attaches a
+ball along a disk. These attachments are disjoint and in the interior
+of the roof, so the result is a ball. The raised tops $C_j=F_j\times\{H\}$
+are squares of half-side $L$ with two opposite profiled sides.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.92cm,y=.8cm,font=\small]
+\filldraw[fill=ink!7,draw=ink,thick]
+  (-6,-1.45)--(-6,.55)--(-2.15,.55)--(-2.15,3.3)--(2.45,3.3)--(2.45,.85)--(6,.85)--(6,-1.45)--cycle;
+\draw[ink,dashed] (-2.15,.55)--(-.8,.55)--(.8,.85)--(2.45,.85);
+\draw[wire,very thick] (-6,.55)--(-2.15,.55)--(-2.15,3.3);
+\draw[wire,very thick] (6,.85)--(2.45,.85)--(2.45,3.3);
+\foreach \x/\y in {-6/.55,-2.15/3.3,6/.85,2.45/3.3}{\fill[wire] (\x,\y) circle[radius=2.3pt];}
+\node[anchor=east] at (-6,-.45) {$A$};\node[anchor=west] at (6,-.28) {$B$};
+\node[above] at (.15,3.3) {$C_j$};
+\node[above] at (-4.1,.55) {$z=f_-(y)$};\node[above] at (4.2,.85) {$z=f_+(y)$};
+\node[anchor=east] at (-2.3,2.3) {$x=-L-f_-(y)$};
+\node[anchor=west] at (2.6,2.3) {$x=L+f_+(y)$};
+\draw[-{Stealth},ink] (-1.8,-.95)--(1.8,-.95) node[right] {$x$};
+\end{tikzpicture}
+\caption{Section at a split slot, looking along $y$. A mark on either
+side follows its own roof and wall to the raised disk. The dashed roof
+is inside the ball. Lengths are schematic.}\label{fig:solid}
+\end{figure}
+
+The marks in even slots travel straight in $x$, at their own $y$ and
+$z=f_-(y)=f_+(y)$. In an odd slot a mark on side $\sigma\in\{-1,+1\}$
+at height $u=f_\sigma(y)$ travels along
+\begin{equation}\label{eq:bend}
+  (\sigma D,y,u)\ \longrightarrow\ (\sigma(L+u),y,u)
+                     \ \longrightarrow\ (\sigma(L+u),y,H).
+\end{equation}
+Each track lies on the boundary, and we have straight collars at every
+window. Both large profiles have at most $(2t+1)R\le D/100$ rows and
+each small one at most $2R\le L/100$. Their row spacings meet
+Lemma~\ref{lem:convert}, including when a side is read backwards.
+
+\paragraph{Why this is the prescribed annulus.}
+Delete the interiors of the two end disks from the sphere. The roof
+including the raised portions is a rectangle of the annulus, the rest
+being an empty return rectangle. In each split slot the graph over
+$F_j$ has been replaced by a vertical collar and its disk top. Project
+the rest of the roof to the base, and regard the vertical wall as a
+collar of the rim of $F_j$. Straightening the two profiled sides of
+$F_j$ by order-preserving piecewise linear rescaling on each horizontal
+$x$-interval at fixed $y$ gives exactly the two incident lists of
+Figure~\ref{fig:join}. This rescaling is the identity at the ends of
+the slot. On an ordinary slot projection already gives parallel tracks.
+Thus the diagram on the ball is the annulus of the inverse cut. In
+particular the output order around each $C_j$ is the order around the
+old split disk: in positive disk orientation it reads the negative-$x$
+list backwards and the positive-$x$ list forwards. At the top of $A$ the
+positive disk direction runs along increasing $y$; at the top of $B$ it
+runs along decreasing $y$. These are opposite to the cap directions on
+the corresponding children, as required for the identifications.
+
+\subsection{Uniform spacing through turns}
+
+Here and below a right-angle turn of an entire disk, or a row of disks,
+uses a miter. For example, translate the central corner to $(x,z)=(0,0)$.
+An incoming point with coordinates $(y,u)$ travels from the right at
+$z=u$ to $(x,z)=(u,u)$ and then up at $x=u$. Thus
+\begin{equation}\label{eq:miter}
+   (x,y,z)\longmapsto (y,\min(x,z))
+\end{equation}
+recovers its transverse label at every point of the turn. This map is
+1-Lipschitz in the sup norm. The additional coordinate $z-x$ increases
+at unit speed along each track and the inverse is explicit:
+\[
+ (y,u,r)\longmapsto (u+\max(0,-r),\ y,\ u+\max(0,r)).
+\]
+Cut the incoming and outgoing arms at planes $x=M$ and $z=M$ with
+$M$ larger than all $|u|$. This is a product with perpendicular end
+faces: in the formula the fiber interval is $[u-M,M-u]$. It works for
+the entire cross-section, even when it is disconnected. Rotating the
+coordinates, or reflecting the formula together with its labels, gives
+the other turns. The transported disk frame turns by a proper rotation.
+
+The tracks in \eqref{eq:bend} are of this form with $x$ replaced by
+$\sigma x-L$, and the two arms can have different lengths. Distinct
+marks on one side are separated in $(y,u)$ by at least 4 in the sup
+norm. Opposite arms in a split slot are separated by at least $2L$ in
+$x$, and different slots have a $y$ gap of at least $98L$. These facts
+also cover the connections between horizontal and vertical parts of
+\emph{different} tracks. On an individual turn the unit tangents have
+component $1/\sqrt{2}$ in the bisector direction, with the appropriate
+orientation. Nothing here requires a bound on the slope of a roof.
+
+\subsection{Getting the windows to and from the join}\label{sec:route}
+
+We describe the space used in addition to the child boxes. For a
+piece of capacity $m$ use
+\[
+    R=\lceil m^{2/7}\rceil,\qquad L=1000R,\qquad D=1000(h+2)L.
+\]
+The standard outside arrangement is a centered straight row on a
+specified face, with pitch $100L$ and one standard window per site.
+The row may run along either coordinate of the face, in either direction.
+All base squares are axis-parallel, and windows are oriented using the
+outside normal. Their order, profiled sides and starting gaps can be
+prescribed, respecting the oriented cyclic order on each rim. The row
+lies within distance $D$ of the face center.
+
+Suppose the capacities of the children lie in $[m/4,3m/4]$. With their
+own parameters this gives $L/4\le L_i\le L$. All window populations are
+at most $R^2$, since $p_i\le m_i^{4/7}$ and $p\le m^{4/7}$. Let the child
+boxes have facing ends at $x=\pm G$ with $G\ge1000D$, centered in $y,z$
+at zero. Place their standard rows on these faces along $y$. The join
+is centered in the gap as above. We use the part of the gap with
+$|y|,|z|\le 50D$ and then take the output row upwards. Here are detailed
+routing instructions; the large constants just separate the regions.
+
+\paragraph{Parallel translations.}
+In a straight prism one can transfer disks of half-width at most $2L$
+between two lists of sites by any matching, provided each list has
+distinct first transverse coordinates spaced at least $20L$. Translate
+the disks first in the second transverse coordinate to separate levels
+at pitch $20L$, then to their target first coordinates, then to their
+target second coordinates. During each of the three phases one coordinate
+separates all disks. Here there are at most $h+2$ disks, all coordinates
+are bounded by $5D$, and the separate levels can be centered at zero.
+Use three axial lengths $D$ with linear translations, adding straight
+ends of length $D$. Speeds are bounded absolutely. This operation
+permutes \emph{whole} windows; using it for individual ends within a
+window would not suffice.
+
+\paragraph{Incoming.}
+On each side, after straight extension, use the interval
+$30D\ge |x|\ge25D$ for the transfer in coordinates $(y,z)$. Send the
+new window to $(0,-D)$, and unsplit windows on side $\sigma$ to
+$(\sigma(3D+100Lk),0)$, $1\le k\le h$ as needed. Initial spacing is
+at least $25L$. The new windows travel directly inwards. In
+$11D\ge |x|\ge D$ use Lemma~\ref{lem:convert} for conversion to the
+two end faces of the join, centered at $(0,-D)$. These conversions stay
+in $|y|\le 2D$ and $|z|\le 3D$.
+
+\paragraph{Unsplit windows.}
+At their assigned $y$ sites, outside $|y|\le 3D$, continue horizontally
+and turn upwards at the central line $x=z=0$ by \eqref{eq:miter},
+using arms cut at $10L$. The two sets of bypasses use opposite ranges
+of $y$. Orient them by transporting their whole cross-sections. Extend
+vertically to $z=H$. Here they and the raised disks have centers $x=0$
+and distinct $y$ coordinates spaced by at least $100L$.
+
+\paragraph{Outgoing.}
+Starting at $z=H$, use parallel window conversions of length $10L$ into
+standard windows at the parent scale. Each uses transverse half-width
+$2L$. Use the transfer in $(y,x)$ for placement on the standard row in
+the desired order, and continue straight to $z=50D$. The outgoing
+conversions and transfer take place at $|x|\le10hL+2L<D/2$ (use
+centered auxiliary levels of pitch $20L$), above the roof, clear of
+the incoming conversions. The transfer ends at $H+10L+5D<6D$.
+For $h=0$ there is no outgoing part.
+
+\paragraph{Topology of the union.}
+The two child balls are joined to the central ball once each, via
+products attached along disjoint disks. Every other product attaches
+at only one end and terminates in a free window. The intersection
+pattern of these solid balls and products is a tree after subdividing
+products as necessary. The locations just given keep them disjoint
+except at the prescribed entire end disks. Gluing two balls along such
+a boundary disk gives a ball: identify the disks with the common face
+of two half-balls, extending the boundary maps radially. Thus we have
+an embedded ball, regardless of any braiding of different output
+products. The diagram on its oriented boundary, with the remaining
+windows, is the parent by Lemma~\ref{lem:join}. No isotopy claim about
+an arbitrary braid of individual strands was used.

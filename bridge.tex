@@ -1,0 +1,322 @@
+\section{The interface with the formal proof}\label{sec:formal}
+
+\paragraph{Verification status.}
+Lean~4.37.0 verifies
+\[
+\texttt{Diao.linear\_bound : LinearBound}
+\]
+unconditionally, with a single positive constant preceding the quantifier
+over all nontrivial tame knots. Lean also proves its equivalence to the
+nonexistence of any sequence whose ropelength-to-crossing ratio tends to
+infinity (\texttt{question\_iff}) and to the formulation excluding ambient
+isotopy to a round circle (\texttt{round\_statement}). The proof derives
+\texttt{Diao.ropelength} and \texttt{Diao.no\_superlinear} from
+\texttt{Material.opening} in \texttt{Encore.lean}, using only the three
+standard foundational axioms \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}, as accepted by \texttt{lake -{}-wfail build Diao.Encore Diao}
+(12,821 jobs). A full clean rebuild and external kernel replay of the final
+export remain pending. The earlier alternative \texttt{Paving} outlined in
+Section~\ref{sec:premise} is unproved in Lean and is not imported by
+\texttt{Diao.lean} or used in any theorem. Independent human peer review
+is pending.
+
+\subsection{Earlier approach via a common triangulation}
+
+The formal construction uses a two-sided thickening of the punctured
+carrier instead of filling a whole ball. It works in the common source
+of one regular polygonal projection. Every tile maps a closed part of
+that source injectively into a physical box. At a cut, the two child
+maps and the connector map agree on their overlaps. Their images meet
+only in images of those overlaps. Only the resolved trace needs a
+uniform metric bound. The formal and paper constructions need not give
+identical representatives or constants.
+
+\begin{enumerate}
+\item \texttt{Diagram.guard} and \texttt{Guard.lift} give disjoint
+      crossing charts and a continuous choice of heights, fixed for
+      the whole recursion. \texttt{Material.tally} and the edge
+      decomposition count actual intersections. The output of a cut
+      is used both to count and to place strands.
+\item \texttt{Mesh.short\_cycle} proves a weighted separator result
+      internally, using mod-2 edge labellings. Exactness follows by
+      lifting to a two-sheeted covering using open stars on the simply
+      connected sphere. The counts in \texttt{Transfers.counts} imply
+      the required volume and interface margins. Below the threshold
+      a second induction on $6v+p+h$ uses single faces of the same
+      meshes. The terminal disks, including the rigid patch used for
+      isotopy, are supplied by \texttt{Material.primitive} and
+      \texttt{Material.isolated}.
+\item \texttt{Picture.stencil} matches complete boundary maps from
+      finitely many label tests on a planar cut. \texttt{Stencil.retile}
+      changes the row budget to any admissible one while keeping the
+      same parts of the original sphere. \texttt{Score.Flat.fills}
+      thickens the chart and corrects the readings in collars. All
+      labels, at all depths, now agree on both sides of each seam.
+\item \texttt{Bowl.supply}, \texttt{Theater.casts} and
+      \texttt{Atlas.assemble} give uniform primitive models, place
+      the connectors and glue the tiles. In place of (S) the code
+      checks a bound on \emph{all pairs} near every point of the trace:
+      for some unit $e$, $|\langle e,x-y\rangle|\ge a|x-y|$ for every
+      such pair. The neighborhood radius and $a$ are uniform, including
+      at seams.
+\item \texttt{Tile.carries} and the isotopy theorem for a carried
+      diagram use invariance of domain and a rigid germ. After one
+      inverse isometry the assembled injection of $\R^3$ is the
+      identity on a little ball. Squeeze the compact knot into this
+      ball by an isotopy supported in a larger ball. Conjugate the
+      squeeze by the injection on its open image and extend by the
+      identity. Both knots end at the same set. This avoids assuming
+      three-dimensional Schoenflies. Changing the heights while
+      preserving crossing orders is checked as well.
+\item \texttt{Tame.cover\_of\_secants} obtains directed arclength
+      charts. \texttt{thick\_representatives} includes ambient smoothing
+      and an embedded closed normal bundle. \texttt{Tame.minimal}
+      supplies a minimal regular projection in the isotopy class and
+      \texttt{cr\_pos} gives positivity for nontrivial knots. The set
+      defining the ropelength infimum is nonempty for every tame knot
+      independently of \texttt{Paving}.
+\end{enumerate}
+
+\subsection{The unused alternative planar lemma}\label{sec:premise}
+
+We spell out the assertion in \texttt{Paving.lean}. A \emph{guard}
+assigns to each crossing an embedded square of radius 4 in the sup norm,
+with the two axes drawn and no other diagram inside. The squares are
+pairwise disjoint. The open squares of radius 3 form the core. We refer
+to one square of radius $r$ in such coordinates as $K_r$.
+
+\begin{lemma}[\texttt{Paving}, ordinary proof]\label{lem:paving}
+For every regular polygonal knot diagram with a crossing, and every
+guard, there is a family of labelled closed materials containing the
+whole sphere. For each member there is a spherical triangulation with
+at most $64\max(4,5v+p+h)$ vertices. The windows are distinct vertices.
+Each crossing and end is charged to a face incident to its own distinct
+vertex. There is a fixed load in $\{0,1,2,3,4\}$ on each edge.
+
+For every two-colouring of the faces whose boundary is a simple cycle,
+there is a cut to two members of the family. Its ordinary hits number
+exactly the sum of the loads around the cycle. The old ends and
+crossings pass to their charged colours. Windows on the cycle split
+and other windows pass to their incident colour. The cut has a
+labelled panel as specified below. One distinguished face satisfies
+the extra single-face conditions below.
+\end{lemma}
+
+\begin{proof}
+The source is the sphere obtained by compactifying the projection
+plane; the shadow is the image under \texttt{upper}. We first justify
+PL coordinates, since a guard in the formal statement need not be PL.
+Use the box parametrization of Section~\ref{sec:smooth} on the original
+diagram. Make each $K_{7/2}$ a literal affine square in the PL structure,
+with the given coordinates. Indeed, in the original projection take a
+tiny affine square inside $K_{7/2}$ centred at the crossing, with its
+axes on the two straight branches. Map $K_{7/2}$ to the tiny square in
+the specified coordinates, matching the four rays in their actual
+order. On $\partial K_4$ use the identity. The intervening annulus is
+cut into four disks by the four diagram arcs, as is the target annulus
+between the tiny square and $\partial K_4$: the new inner endpoints
+just lie farther in on the same rays. Match the arcs monotonically
+and extend over these disks by planar Jordan--Schoenflies. Extend by
+the identity off $K_4$. These changes have disjoint supports, preserve
+the shadow setwise and fix the crossings. Pull back the PL structure.
+This uses no regularity of a guard outside its required chart.
+
+\paragraph{The family.}
+Take $U$ equal to the sphere minus the interiors of finitely many
+disjoint closed PL window disks. Require every $K_3$ to be in the
+interior of $U$ or disjoint from $U$. Require the rims to cross the
+shadow transversely away from vertices. The windows may contain
+arbitrary parts of the original diagram, which we ignore while cutting
+$U$. Both sides of a rim approach each mark along the shadow. For one
+window the material is a closed disk with connected interior and
+connected complement. These facts give the boundary conditions in
+\texttt{Material}. Number the windows in any order. For each rim with
+$n$ marks take any positive homeomorphism from
+$\R/\max(1,n)\mathbb Z$ onto the rim in the orientation of the
+\emph{window disk}, taking the integer labels $0,\ldots,n-1$ onto the
+marks. Use its graph, with the window number and $n$, for the tape.
+Include all these choices and the windowless root. No parent's names
+will be changed by a cut.
+
+\paragraph{A mesh chosen before the cut.}
+Fill the windows with auxiliary radial stars to their centres, one
+radius per mark. Equivalently, contract them as in Section~\ref{sec:cuts}.
+The two descriptions agree outside window collars by stretching the
+radial parameter in each collar. There are no unmarked circle components:
+one would be a component of the original connected shadow, which has
+a crossing. Subdivide the edges twice and complete to a simple
+triangulation as in Lemma~\ref{lem:sep}, with the following two
+reservations made \emph{before} completion when $v=0$.
+
+\begin{itemize}
+\item If $h>1$, join two distinct windows by an arc missing the
+      diagram. If a strand joins distinct windows take a parallel
+      copy. Otherwise take a path between windows transverse to the
+      strands. At every crossed strand the two successive regions are
+      both incident to the window holding both its ends. Thus some
+      region along the path is incident to two distinct windows. Use
+      a simple arc there. In the contracted model use this arc and a
+      close parallel copy, splitting the copy by one new vertex. Reserve
+      the empty triangular face between them. The direct edge is new
+      since all old edges have been subdivided twice.
+\item If $h=1$ and $p>2$, choose an innermost chord: the disk it cuts
+      off on one side has no other chords. Its two first subdivisions
+      and the window vertex already bound an empty triangle on this
+      side. Reserve that face. The two corners other than the window
+      are assigned to its two ends.
+\end{itemize}
+The reserved three-cycles are simple; no vertex or extra diagonal is
+needed in their empty sides. Place any padding vertices elsewhere.
+Use small vertex disks and edge strips of this triangulation. Near
+crossings we may first compress $K_3$ to an arbitrarily small concentric
+square by a radial map supported in a slightly larger square inside
+$U$, of radius below $7/2$. Undo this map at the end. In particular
+the crossing vertex disks can be squares in these coordinates.
+
+We now displace the \emph{mesh}, keeping its edges disjoint except at
+their vertices. Keep a diagram-free edge away from the drawing in its
+strip, and run the copy of a drawn edge just to one side of it. At a
+window keep the centre, using radial mesh edges in unmarked gaps. The
+order of strip ends is unchanged. Each mark is now strictly in a
+sector of an incident face of the corresponding short edge from its
+window to its first subdivision. Charge it to that face as
+\texttt{endAt}, using the subdivision for \texttt{first}. This is why
+two subdivisions, including on a loop, are useful.
+
+In every ordinary non-window vertex disk straighten the drawn star to
+zero, one or two diameters. Replace the mesh vertex by a generic nearby
+hub off the drawing and fan out to the shifted strip ends in order by
+straight segments. No segment passes through the centre or meets a
+diameter more than once. At a crossing the centre now lies strictly in
+an incident triangle; charge it there as \texttt{site}. The compressed
+protected square can be taken so small that it lies strictly in the
+same triangle. An edge thus acquires at most two transverse hits at
+each end. All auxiliary radii inside windows miss the mesh except at
+the window centres.
+
+Keep the empty strip face in the first reservation undisturbed. For
+the chord reservation displace all three edges to the other side of
+the chord, enlarging the empty triangle to include the chord. In both
+subdivision disks place the hub on this same side of the diameter and
+both strip ends there. The two joining segments then miss the diameter,
+and both marks are in the reserved sector at the window. The reserved
+face has load zero and is charged exactly those two ends. The empty
+strip face has load zero and touches exactly two windows. If $v=0$
+and neither reservation applies, any face may be distinguished.
+
+\paragraph{The distinguished triangle when $v>0$.}
+At one crossing replace the hub construction by the following local
+modification. In cyclic order around this vertex select three of the
+four neighbours on drawn radii; they are distinct by subdivision.
+Double the three corresponding strip copies, each pair close together
+in the same unmarked gap at the crossing. In the fan construction at
+the other end include both copies as consecutive strip ends. This
+does not change the per-edge estimate there.
+
+Replace the crossing vertex by the three vertices $x_1,x_2,x_3$ of a
+face whose boundary is a concentric square $\partial K_r$, $3<r<7/2$
+in the uncompressed coordinates. The three vertices are in the gaps
+just before the three selected rays. From $x_i$ join all neighbours
+from the $i$th selected neighbour to the next inclusive. This gives
+the old triangles between successive neighbours and one triangle on
+each side $x_i x_{i+1}$ with the shared neighbour. There are no parallel
+edges. To draw the fans, unwrap the square annulus in perimeter and
+radial coordinates. Put the ray of $x_i$ between the two copies at the
+outer boundary. In each of the three resulting rectangles fan from
+its initial inner corner to the strip ends on the outer side in
+order. Each rectangle contains at most two drawn radii. Straight
+segments in the rectangle cross each at most once. One can use PL
+coordinates for this description by triangulating the sectors between
+the fixed rays, including the drawn rays. The three sides of the new
+face together meet exactly four radii. Charge the crossing to this
+face using $x_1$ for its vertex. After undoing compression, every
+protected square remains strictly inside its assigned face.
+
+This completes a single simple triangulation with the stated face
+charges, and at most $\max(4,5v+p+h)+3$ vertices. Use the actual number
+of transverse hits outside the windows as the load, zero on nonedges.
+The two faces per edge and the circular links of vertices give
+\texttt{Mesh.Closed}. Open vertex stars give \texttt{Mesh.Stars}:
+they cover, are connected, meet along every edge and have triple
+intersections only for triples contained in a face.
+
+\paragraph{All contours of this mesh.}
+The mod-2 boundary consists exactly of edges with different incident
+colours. If it is a simple cycle, the two open sides have constant
+opposite colours: paths on either side can avoid vertices and cross
+edges transversely. Use the actual cycle, traversed with colour zero
+on the left. Each split window is crossed in two distinct gaps, possibly
+in one unmarked interval. Each unsplit window has the common colour
+of its incident faces. The sectors of its ends give this same colour,
+and on split windows the two lists have exactly the colours of their
+sectors. Crossings lie on their charged sides. Since the cycle visits
+each of its edges just once, the sum of the fixed loads is the number
+of ordinary hits.
+
+Take the closed annular neighborhood of Lemma~\ref{lem:join} including
+the split disks. Delete their open interiors and add disjoint thin
+exterior collars of all unsplit windows. Outside the window interiors
+choose these neighborhoods so thin that they miss every $K_3$ and
+carry only the specified spanning tracks. The closures of the two
+remaining sides are disjoint materials of our family. Indeed on each
+side the new window is the disk beyond that side's boundary of the
+annulus; the other windows there were enlarged by their collars. The
+union of the two materials and the panel is $U$, and the panel misses
+both child interiors. For the single-face colouring with the crossing
+triangle alone zero, use a concentric annulus about $\partial K_r$.
+The zero child is exactly $K_s$ for some $3<s<r$, as required by
+\texttt{Badge}. This verifies the additional single-face tests even
+on a material which is itself such a square.
+
+\paragraph{The panel and its finite tests.}
+For $t$ split windows use $2t+1$ slots as in Figure~\ref{fig:join}.
+Record the two list lengths, equal in ordinary slots. Use one bypass
+per unsplit window, with its side and population. Rank ports by the
+actual window numbers on the respective materials. There is exactly
+one port per window there, giving \texttt{Ranking}. Take any single
+integer $R\ge1$ large enough that each window has at most $R^2$ marks.
+This gives the size data of \texttt{Score}, with \texttt{through} the
+number of ordinary hits.
+
+The main component of \texttt{Score.Panel} is explicitly
+\[
+ |x|\le D,\qquad \max(|y|,|z+D|)=D,
+\]
+with the open squares of half-side $63L/64$ centred at $(0,y_j,0)$
+removed in the split slots. On $z=0$ the tracks are parallel to $x$,
+across ordinary slots and up to the two facing edges of each hole in
+split slots. They are strictly ordered by $y$ within each list. The
+remaining components are product annuli with straight tracks at
+integer labels. Map these rectangles to the neighborhood and collars
+just chosen as in Lemma~\ref{lem:join}, matching tracks in order and
+using the blank return rectangle in an unmarked interval. Thus the
+inverse image of the shadow is exactly \texttt{tracks}. The map is an
+embedding by compactness.
+
+Here is the handedness check for \texttt{Picture}. On both long mouths
+the raw enumeration runs along increasing $y$ on the roof
+(\texttt{long\_letter}). With orientation $dx\wedge dy$, the child
+\emph{window} directions are respectively decreasing and increasing
+$y$ on the negative and positive sides. Choose the reverse and direct
+enumerations on these two new rims. On a square hole the raw list is
+clockwise, first down the positive-$x$ edge and then up the negative-$x$
+edge (\texttt{Score.hole}). The parent window is read in the reverse
+sense with its already prescribed starting gap. For $n>0$ the maps
+$j\mapsto n-1-(j+k\bmod n)$ give all these possibilities. Use $k=0$
+for zero or one mark. Transport the parent labels unchanged along
+each bypass. These choices give the integer tests \texttt{placed}.
+
+For the three probes the fractions $-1/2,-3/8,-1/4$ run in increasing
+$y/D$ on the mouths and increasing $x/(63L/64)$ on the upper edge
+of a hole, exactly the two raw directions. On a bypass they run in
+increasing circle parameter. Reading their images in the assigned
+rim coordinates and undoing the indicated sign and shift therefore
+gives three lifts in strictly increasing order within a period.
+This proves \texttt{probes}, independently of the number of marks.
+Finally the addresses on the two sides of a hole test those same two
+lists, and the addresses on bypasses test the old marks on the parent
+rim. Their sector assignments give \texttt{Transfers.ends}. The other
+transfer tests follow from the crossing and window colours already
+checked. This constructs \texttt{Tracing} for every required contour,
+with no appeal to the later separator or packing estimates.
+\end{proof}

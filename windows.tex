@@ -1,0 +1,192 @@
+\section{Folding the rim of a disk}\label{sec:windows}
+
+The geometric realization of a piece will be the oriented boundary of an
+embedded polyhedral ball in a box. Each window is a flat polygonal disk
+on a face of the box. Away from windows the ball is strictly inside.
+At a window we require a product collar: just inside the box the ball is
+the straight extrusion of the disk and the strands are normal segments
+at its marks. At ordinary crossings we keep small disjoint protected
+balls with flat diagram patches. For metric estimates we always use the
+\emph{resolved strands}: lift the overpass a little to the outside of
+the carrier and the underpass to the inside, within these protected
+balls, using polygonal arcs. All other strands lie on the carrier.
+
+We first describe products which change one window to another while
+preserving the topology and uniform local control of the strands. Only
+the marked points need a metric separation. In particular there is no
+lower bound required on their distances to unmarked parts of the rim.
+
+\subsection{Profiles}
+
+Fix an integer $R\ge1$. Put $L=1000R$. A list of at most $R^2$ ends fits
+in a slot of length $2L$ on a side of a square. Divide the list into
+consecutive rows of at most $R$ ends, filling all but the last row.
+In coordinates $(s,u)$ along the side and normally outwards, a row of
+size $d$ consists of the marks
+\begin{equation}\label{eq:row}
+        s_j=a+\frac{j}{d+1},\qquad u_j=4j,\qquad 1\le j\le d.
+\end{equation}
+Use successive values of $a$ at pitch 20, centered in the slot.
+Replace the side by a PL graph $u=f(s)\ge0$ through the marks, interpolating
+linearly from $(a,0)$ and returning to zero by $a+2$ for each row. Use
+zero elsewhere. Empty slots are flat. Reversing the reading of the
+side gives rows with $u_j=4(d+1-j)$ after translating their $a$'s.
+In a square with half-side $S\ge L$ use slots only where $|s|\le S/2$
+for $s$ measured from the side midpoint, or more generally require
+this only of the support of the profiles. A \emph{standard window} has
+$S=L$ and a single centered slot on one side. A gap in the cyclic list
+can be chosen arbitrarily as the beginning.
+
+\begin{lemma}[Window conversion]\label{lem:convert}
+In parallel planes take two such disks, possibly with different parameters
+$R$, with axis-parallel base squares in common transverse coordinates.
+Assume the labels have the same cyclic order when both planes are viewed
+in one direction. Allow either kind of row, on any of the four sides.
+Suppose each disk has row starts at circular perimeter distance at
+least 15 from one another and at most $S/100$ rows for its own half-side
+$S$. Let $S_*$ be the larger half-side.
+
+With coincident centers in transverse coordinates, the disks can be
+joined in a straight prism of transverse half-width $2S_*$ and length
+$10S_*$ by an embedded polyhedral product of a disk and an interval.
+The marks trace tracks on its side. At each level distinct marks have
+distance at least $1/2$, and their transverse positions are uniformly
+Lipschitz as functions of level, with straight product ends.
+\end{lemma}
+
+\begin{proof}
+Enlarge the smaller base square to half-side $S_*$, keeping the profiles
+fixed relative to the corresponding side midpoints. This just translates
+each group normally. The marks on different sides remain far apart.
+We can reverse this step at the other end. Write $S=S_*$ below.
+
+\paragraph{A rectangular collar chart.}
+Unwrap the perimeter as $s\bmod T$, $T=8S$. Use the cylinder
+$(s,u)$, $0\le u\le S/8$, for the region between concentric squares of
+half-sides $S$ and $S+S/8$. On each side let the central half move by
+ordinary normal translation. At either end map the remaining rectangle
+onto the corner trapezoid, sending the corner of the inner square to
+the corresponding corner of the outer square as $u$ increases. More
+precisely the extreme vertical edge maps onto the diagonal segment of
+corners, the other vertical edge remains normal; extend affinely on the
+two triangles of a diagonal. Neighboring charts agree. At fixed $u$ we
+obtain the square of half-side $S+u$.
+
+Write $X=\Phi(s,u)$, $Y=\Phi(t,v)$ for the images and $d_T$ for circular
+distance. On each triangle, increasing $s$ gives perimeter speed between
+$1$ and $(S/2+S/8)/(S/2)=5/4$, while varying $u$ gives speed 1 in the
+sup norm. Thus with $d=\|X-Y\|_\infty$,
+\[
+  |u-v|\le d,\qquad d_T(s,t)\le4d,\qquad
+  d\le\tfrac54 d_T(s,t)+|u-v|.
+\]
+Indeed $u=\|X\|_\infty-S$. Moving $Y$ to level $u$ costs at most $d$.
+On a square the shorter perimeter path has length at most twice the
+sup norm chord (check adjacent and opposite sides), and neither perimeter
+path is shorter than $d_T(s,t)$. This also handles the seam of the chart.
+
+Any continuous PL graph of nonnegative heights in this collar bounds
+a disk: take the square and the region up to the graph. A continuously
+varying graph gives a product. Extend the collar a little inside and
+stretch each fiber from a fixed negative level to the graph, leaving
+the inner square fixed. The negative level avoids a degenerate fiber
+wherever the graph has height zero. For a PL graph in space and time
+this product can also be taken PL: over each triangle of linearity in
+the perimeter--time cylinder the region between the two heights is a
+triangular prism with vertical edges of positive, possibly unequal,
+lengths. Triangulate as for a constant-height prism, using one ordering
+of the base vertices for compatible diagonals on common faces.
+
+When PL motions of marks keep their abscissas strictly cyclically ordered,
+we may always fill in the graphs between marks: in the $(s,\text{level})$
+cylinder, on each linear time step triangulate the trapezoids between
+successive lifted abscissas and interpolate the heights on the triangles.
+Use periodic translates, including for a single mark. At a fixed mark
+configuration one can also change the rest of a profile arbitrarily
+within the height range, by a PL interpolation fixing those marks
+(use a common subdivision at the two levels). With no marks just flatten
+the profiles. Applying $\Phi$ with the level coordinate unchanged gives
+a polyhedral carrier with polygonal tracks, even when the gaps in $s$
+are tiny. We use this filling rule at all changes of layout below.
+
+\paragraph{Changing a row from rising to falling.}
+For a rising row, set $H=4(d+1)$. Use the graph with successive vertices
+\[
+            (a,0),\quad(a+1,H),\quad(a+5,H),\quad(a+6,0).
+\]
+Parametrize the two slanted legs by vertical travel and the bridge by
+horizontal travel. The rising marks have parameters $4j$. Slide them
+simultaneously forward by $H+4$. They end at
+$(a+5+j/(d+1),H-4j)$. Translate them back by 5 in $s$. Reverse this
+operation to change falling to rising. Abscissas are strictly ordered
+throughout. Two marks have parameter gap at least 4. On one leg or the
+bridge this gives separation at least 4; at a turn the gap is bounded
+by the sum of the two absolute coordinate differences, so at least one
+of them is at least 2. On opposite legs the horizontal distance is at
+least 4. Different rows use disjoint intervals of width 6 with ample
+gaps. All heights are at most $8R$ for that row's original parameter.
+Do all necessary reversals in parallel so both layouts now have only
+rising rows. This step is needed: directly interpolating an increasing
+and a decreasing row can collapse all its vertical gaps.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.36cm,y=.12cm,font=\small]
+\foreach \offset/\titletext in {0/rising,12/sliding,24/falling}{
+  \begin{scope}[shift={(\offset,0)}]
+    \draw[ink,thick] (-1,0)--(0,0)--(1,24)--(5,24)--(6,0)--(7,0);
+    \node at (3,-3) {\titletext};
+  \end{scope}}
+\foreach \j in {1,...,5}{
+  \fill[wire] ({\j/6},{4*\j}) circle[radius=2pt];
+  \fill[wire] ({29+\j/6},{24-4*\j}) circle[radius=2pt];}
+\foreach \x/\y in {.75/18,.917/22,3/24,5.083/22,5.25/18}{
+  \fill[wire] ({12+\x},\y) circle[radius=2pt];}
+\draw[ink,-{Stealth}] (8,12)--(10,12);
+\draw[ink,-{Stealth}] (20,12)--(22,12);
+\end{tikzpicture}
+\caption{A single row turns over using constant width. Horizontal and
+vertical scales differ. The last translation is omitted.}\label{fig:row}
+\end{figure}
+
+\paragraph{Changing row breaks and the cyclic starting gap.}
+In a common cyclic enumeration lift the two abscissa lists to strictly
+increasing real lists $s^0_j,s^1_j$ of span less than $T$, each starting
+in $[0,T)$. Even a change of starting gap costs displacements of at
+most $2T$. Use three linear moves:
+\begin{enumerate}
+\item Move abscissas halfway, to $(s^0_j+s^1_j)/2$, at initial heights.
+\item At these midpoint abscissas change heights to the target heights.
+\item Complete the abscissa motion at the target heights.
+\end{enumerate}
+For any ordered pair of distinct marks let $g_0,g_1\in(0,T)$ be the
+forward gaps in the two layouts. The forward gap interpolates linearly,
+including across the wrap, so cyclic order persists. Whenever $g_i<8$,
+the pair is in a single rising row in forward order in layout $i$,
+hence the second height exceeds the first by at least 4. In the first
+move a forward gap below 4 forces $g_0<8$; in the last it forces
+$g_1<8$. In the middle move it forces \emph{both} $g_0,g_1<8$, so the
+height difference stays at least 4 under interpolation. Apply the same
+argument to the other direction around the perimeter. This proves
+uniform separation throughout, without requiring aligned row breaks.
+Undo the target row reversals. In all these motions the maximum of
+circular and height distances is at least 2 for every pair, hence the
+planar separation is at least $1/2$ by the chart bounds.
+
+For explicit timing, allow length $S$ for each of the two straight end
+collars, $S$ each for enlargement and shrinkage, and $S$ per move in
+the three-step interpolation. The remaining $3S$ suffices for the two
+sets of row reversals, allowing $S/4$ per slide or translation, and
+for changes of profile at fixed marks. All rows in a slide use the
+same time interval; no phase is repeated once per row. With linear
+timing each slide has parameter speed at most $12R/(S/4)<1$, and each
+abscissa move has speed at most $T/S=8$. By the chart bounds, 64 is
+more than enough for the Euclidean transverse Lipschitz constant. The
+moving disks stay within transverse half-width $2S$.
+\end{proof}
+
+In the application, the end of a product attached to a ball has the
+opposite outward face normal from the window on the ball. Thus an
+orientation-reversing identification of their boundary disks gives
+exactly the same-order condition of Lemma~\ref{lem:convert} in a common
+view. The entire product moves, not just its marks.

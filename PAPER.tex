@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{19,67,103}
+\definecolor{wire}{RGB}{151,61,18}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={A linear upper bound for ropelength},
+  pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\Rop}{\operatorname{Rop}}
+\newcommand{\crn}{\operatorname{cr}}
+\newcommand{\R}{\mathbb R}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{\textbf{A linear upper bound for ropelength}\\[4pt]
+  \large Packing spherical diagrams by folding the boundaries of disks}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/diao-linear-ropelength/}{aliuyar.dev}}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an affirmative answer to the linear upper bound question
+of Diao. From an $n$-crossing knot diagram, $n\ge1$, the construction gives
+a $C^{1,1}$ knot of uniformly positive thickness in a cube of volume $O(n)$.
+The carrier of the diagram is the boundary of an embedded ball. We allow
+arbitrarily thin folds of the carrier between uniformly separated strands.
+In particular a disk on the boundary can present $k$ strand ends in a
+square of side $O(\sqrt{k+1})$, with their cyclic order retained throughout
+changes of layout. A weighted simple cycle separator controls both the
+number of disks and the number of ends. This makes room for all the joins
+without an accumulating scale factor.
+\end{abstract}
+
+\noindent\small\textbf{MSC 2020.} 57K10, 53A04, 57M15. \quad
+\textbf{Keywords.} Ropelength, crossing number, geometric knot theory, folded disk boundaries, simple cycle separator.\par
+\noindent\textbf{Preprint and Lean sources.} \href{https://doi.org/10.5281/zenodo.25455414}{doi:\nolinkurl{10.5281/zenodo.25455414}} \quad $\cdot$ \quad \href{https://github.com/aliuyar1234/diao-linear-ropelength-lean4}{Lean 4 repository}.\par
+\noindent\textbf{Status.} Lean~4.37.0 verifies Theorem~\ref{thm:main} unconditionally across 285 modules (36,991 lines) using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, accepted by \texttt{lake -{}-wfail build Diao.Encore Diao} (Section~\ref{sec:formal}); independent clean rebuild and external kernel replay of the final export are pending. An AI coding agent operated by Ali Uyar assisted with the mathematical argument, Lean~4 formalization, testing, and exposition. Independent human peer review is pending.\par\normalsize
+
+\section{Statement and strategy}
+
+For a regular embedded $C^{1,1}$ circle $\gamma$ in $\R^3$, write
+$\tau(\gamma)$ for the supremal radius of an embedded normal tube and
+$\ell(\gamma)$ for length. Use the radius convention, as in
+\cite{CKS,DEPZ}: the map $(s,u)\mapsto\gamma(s)+u$ on normal vectors
+$u\perp\gamma'(s)$ of norm less than that radius must be an embedding.
+For a tame knot type $K$, set
+\[
+  \Rop(K)=\inf_{\gamma\in K}\ell(\gamma)/\tau(\gamma),\qquad
+  \crn(K)=\min\{\text{number of crossings in a regular diagram of }K\}.
+\]
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $B,b>0$ such that every knot diagram with
+$n\ge1$ crossings admits a regular $C^{1,1}$ representative in a cube of side
+$Bn^{1/3}$ with $\tau\ge b$. Consequently there is an absolute $C>0$ with
+\[
+                         \Rop(K)\le C\crn(K)
+\]
+for every nontrivial tame knot in $\R^3$.
+\end{theorem}
+
+Diao \cite[pp.~1327--1328]{Diao} asks whether there exist knots of
+superlinear ropelength. The upper estimate of Diao, Ernst, P\'or and
+Ziegler \cite{DEPZ} is $O(n\log^5 n)$; see also \cite[p.~3]{Klotz}.
+We address knots only; Question 9.2 in \cite{DEPZ} also mentions links.
+We follow their idea of cutting a plane diagram recursively, retaining
+its topology in three dimensions. We change the geometric invariant of
+the recursion. No lattice drawing, bound on the thickness of an auxiliary
+surface, or restriction on alternating crossings is assumed.
+
+The main difficulties are that a small cut can be far from the outside
+face, and that an arbitrary spatial routing of the cut strands can
+change the knot. A subproblem here is a sphere with several marked disks.
+It is realized on the boundary of a ball with one exposed flat disk per
+marked disk. A cut creates one new disk on each side, even if it runs
+through many old ones. A third ball joins the two new disks and reissues
+the split disks. All matching takes place on the boundary of the resulting
+ball. This gives an actual spherical diagram, including nesting, throughout
+the recursion.
+
+At capacity $m$ we budget $m^{4/7}$ ends, more than the $O(m^{1/2})$
+new ends a cut can create. The join uses a row of $O(m^{1/84})$ disks,
+each of side $O(m^{2/7})$ thanks to the folds. Thus the row fits in
+width $O(m^{25/84})$, strictly smaller than the box scale $m^{1/3}$.
+These two strict inequalities allow both the extra ends and the space
+for joining to be paid for by a single sublinear term in the volume.
+Sections~\ref{sec:cuts}--\ref{sec:packing} give the construction and its
+uniform local estimates. Section~\ref{sec:smooth} explains the passage
+to the specified normal radius. All implicit constants are absolute.
+
+\input{cuts}
+\input{windows}
+\input{connector}
+\input{packing}
+\input{rope}
+\input{bridge}
+
+\clearpage
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CKS} J. Cantarella, R. B. Kusner and J. M. Sullivan,
+On the minimum ropelength of knots and links,
+\emph{Invent. Math.} \textbf{150} (2002), 257--286.
+\doi{10.1007/s00222-002-0234-y}.
+\bibitem{Diao} Y. Diao, On the ropelength problem of knots,
+in \emph{Geometric Knot Theory}, Oberwolfach Report 22/2013,
+\href{https://ems.press/content/serial-article-files/46453\#page=15}{\S\S5--6, p.~1327}.
+\doi{10.4171/OWR/2013/22}.
+\bibitem{DEPZ} Y. Diao, C. Ernst, A. P\'or and U. Ziegler,
+The ropelengths of knots are almost linear in terms of their crossing numbers,
+\emph{J. Knot Theory Ramifications} \textbf{28} (2019), 1950085.
+\doi{10.1142/S0218216519500858};
+\href{https://arxiv.org/pdf/0912.3282\#page=51}{arXiv:0912.3282, Question 9.2}.
+\bibitem{Klotz} A. R. Klotz, LLM-Assisted Advances in the Ropelength Problem,
+November 2026, \href{https://arxiv.org/pdf/2611.14234\#page=3}{arXiv:2611.14234, p.~3}.
+\bibitem{Miller} G. L. Miller, Finding small simple cycle separators for
+2-connected planar graphs, \emph{J. Comput. System Sci.} \textbf{32}
+(1986), 265--279,
+\href{https://www.cs.cmu.edu/~glmiller/Publications/Papers/Mi87.pdf\#page=3}{Theorem 1, p.~267}.
+\bibitem{Moise} E. E. Moise, \emph{Geometric Topology in Dimensions 2 and 3},
+Graduate Texts in Mathematics 47, Springer, 1977. See the polyhedral
+Schoenflies theorem in dimension three.
+\end{thebibliography}
+\end{document}

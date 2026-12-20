@@ -1,0 +1,194 @@
+\section{The cut and its inverse}\label{sec:cuts}
+
+Work piecewise linearly (PL). A \emph{piece} consists of an oriented
+sphere with $h$ pairwise disjoint closed disks, called windows, and a
+diagram outside their interiors. The diagram meets the window boundaries
+in $p$ distinct ends, one strand per end. There are $v$ ordinary
+four-valent crossings with over/under information. We allow windows with
+no ends, loops at crossings, and arcs joining ends, even on the same
+window. There is no circle without a crossing or end: none occurs in our
+initial diagram, and cutting will not produce one. We keep the piece up
+to oriented homeomorphism, including all its incidence and placement
+data. Label the windows and ends to specify identifications. We allow
+disconnected pieces of diagram. We may start in this category: the
+projection graph of a regular diagram can be drawn polygonally by using
+small crossing disks and disjoint strips along the remaining edges.
+
+Contract the windows to distinct vertices. Conversely, a small disk
+about such a vertex recovers the window and its ends in cyclic order.
+Consider a simple closed cut on the contracted sphere. It misses ordinary
+crossings, crosses strands transversely, and can pass through window
+vertices, at most once each, entering and leaving in gaps between the
+incident edges. On restoring the windows, run the cut through each such
+disk in a single proper arc between the two gaps. Write $t$ for the
+number of these \emph{split} windows, and $q$ for the number of transverse
+intersections with strands.
+
+On each side remove the notches made by the split disks, replacing the
+arc in each disk by the part of its rim on that side. This leaves a
+disk with the unsplit windows on that side, since the notches are
+disjoint boundary notches. Cap its outside boundary by \emph{one} new
+window. The new rim carries the $q$ intersection ends and the old ends
+on that side of the split rims. If the children are indexed by $i=1,2$,
+then
+\begin{equation}\label{eq:counts}
+ v_1+v_2=v,\qquad p_1+p_2=p+2q,\qquad h_1+h_2=h-t+2.
+\end{equation}
+An edge met several times just gives several segments. We never discard
+the arcs between ends.
+
+\subsection{Charging boundary data to the separator}
+
+Define the weight and the capacity condition by
+\[
+               w=v+p^{7/4}+h^{84},\qquad 1\le m,\quad w\le m.
+\]
+Capacities are real and can include unused space.
+
+\begin{lemma}\label{lem:sep}
+For some absolute $E$ there is a cut with $q=O(\sqrt m)$ and
+nonnegative numbers $W_i$ satisfying
+\begin{equation}\label{eq:budget}
+ W_1+W_2\le m,\qquad W_i\le 2m/3,\qquad
+ w_i:=v_i+p_i^{7/4}+h_i^{84}\le W_i+E m^{83/84}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the contracted graph subdivide every edge twice. This makes it
+simple, even for loops and parallel edges, and provides a distinct first
+subdivision vertex for each window end. Give weight $1$ to each
+crossing, $p^{3/4}$ to each of these $p$ subdivision vertices, and
+$h^{83}$ to each window vertex. Other weights are zero. The total is
+$w$. Extend to a simple triangulation of the sphere with
+$N=\max(4,5v+p+h)\le7m$ vertices. Indeed, there are $(4v+p)/2$
+original edges. Add isolated
+vertices if necessary to have at least four vertices, join components
+across common faces, and add nonintersecting edges in the given drawing
+until maximal. A cut vertex would allow an edge between consecutive
+neighbors in different components of its deletion. Now all faces are
+simple, and a face of length at least four has an available diagonal:
+two alternating diagonals cannot both occur on its other side.
+
+By Miller's weighted simple cycle theorem \cite[Theorem 1]{Miller},
+there is a simple cycle of length at most $\sqrt{8N}<8\sqrt m$ with
+weight at most $2w/3$ strictly on either side. Here the triangulation is
+2-connected, the maximum face size is three and all face weights vanish.
+Normalize by $w$ if positive; if $w=0$ take any face boundary. Let $W_i$
+count only weight strictly on side $i$.
+
+Take small disjoint disks about the cycle vertices and thin strips along
+the intervening cycle edges. Offset the cycle in the strips, avoiding the
+drawing there. In each non-window vertex disk join the two offsets by
+a simple detour around the vertex, crossing each incident original
+half-edge at most once (straighten its star and use a circular detour,
+then approximate by a polygonal one). Only the degrees in the subdivided diagram
+matter, at most four. In a window vertex disk go through the center in
+the two chosen gaps, avoiding all incident half-edges except at the
+center. Both gaps may belong to a single sector of the original star.
+These replacements each join the ends of the previous arc within a
+strip or disk missing all off-cycle vertices. Thus they keep those
+vertices on their former sides. We have $q\le32\sqrt m$; in particular
+a visit to a window of high degree does not incur that degree in $q$.
+
+Let $a_i,b_i,c_i$ count, respectively, crossings, weighted end vertices
+and window vertices strictly on side $i$ before the detours. Then
+\[
+  W_i=a_i+b_i p^{3/4}+c_i h^{83},\quad
+  v_i\le a_i+8\sqrt m,\quad p_i\le b_i+72\sqrt m,\quad h_i=c_i+1.
+\]
+For the end estimate, first charge the at most $8\sqrt m$ weighted
+subdivision vertices on the cycle.
+An off-cycle first subdivision vertex can disagree with the side of
+its end only if the short edge between them is crossed. The short
+edges are distinct, so this costs at most $q$, besides the $q$ new ends.
+This works also for the two incidences of a loop at a split window.
+
+Since $b_i\le p\le m^{4/7}$ and $c_i\le h\le m^{1/84}$, the mean value
+theorem gives
+\begin{align*}
+ p_i^{7/4}&\le b_i^{7/4}+O(m^{1/2+3/7})
+           \le b_i p^{3/4}+O(m^{13/14}),\\
+ h_i^{84}&\le c_i^{84}+O(m^{83/84})
+           \le c_i h^{83}+O(m^{83/84}).
+\end{align*}
+Indeed, $p_i\le73m^{4/7}$ and $h_i\le2m^{1/84}$, so one can take
+$E=72+\tfrac74\cdot72\cdot73^{3/4}+84\cdot2^{83}$ in \eqref{eq:budget}.
+The weight of a split window vertex need
+not be charged back: it ceases to be a separate window on both sides.
+\end{proof}
+
+\subsection{What must be joined}
+
+Orient the cut, and read both new rims in that direction, taking the
+appropriate detour at each split disk. These readings have opposite
+boundary senses. In cyclic order the cut gives alternating intervals:
+ordinary intervals with matching lists on the two rims, and $t$ split
+intervals with two possibly unrelated lists, one from either side of an
+old disk. Any list may be empty. We may start in an ordinary interval,
+dividing it in two. For $t=0$ there is just one ordinary list.
+
+Use an annulus with ends $A,B$ for the two new rims. In an ordinary
+interval draw parallel tracks across the annulus, joining the matching
+ends. In a split interval put a rectangular window $C_j$ in its interior;
+run the two lists in order to the two opposite sides of $C_j$ facing
+$A$ and $B$, respectively. The remaining two sides have no marks.
+Figure~\ref{fig:join} shows this prescription before any folding.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[ink!5] (0,0) rectangle (11,2.55);
+\foreach \x in {2,5.2,7,9.65}{\draw[ink!35,dashed] (\x,0)--(\x,2.55);}
+\draw[ink,thick] (0,0)--(11,0) (0,2.55)--(11,2.55);
+\foreach \x in {0,11}{\draw[ink,-{Stealth},thick] (\x,.1)--(\x,2.45);}
+\foreach \x in {.55,1,1.45,5.8,6.35,10.3}{\draw[wire,thick] (\x,0)--(\x,2.55);}
+\draw[draw=ink,fill=white,thick] (2.45,.81) rectangle (4.75,1.74);
+\draw[draw=ink,fill=white,thick] (7.45,.81) rectangle (9.20,1.74);
+\foreach \x in {2.88,3.6,4.32,8.34}{\draw[wire,thick] (\x,1.74)--(\x,2.55);}
+\foreach \x in {3.24,3.96}{\draw[wire,thick] (\x,0)--(\x,.81);}
+\node at (3.6,1.275) {$C_1$}; \node at (8.325,1.275) {$C_2$};
+\node[anchor=east] at (-.2,2.55) {$A$}; \node[anchor=east] at (-.2,0) {$B$};
+\draw[ink,-{Stealth}] (0,2.91)--(11,2.91) node[midway,above]{direction of the cut};
+\end{tikzpicture}
+\caption{Identify the arrowed short sides. The two windows here reassemble
+split disks, one of which had no ends on the $B$ side. The other, unsplit
+windows are still on the children.}\label{fig:join}
+\end{figure}
+
+\begin{lemma}\label{lem:join}
+Gluing this annulus to the two punctured children along their new rims
+recovers the parent piece up to oriented homeomorphism. One can insert
+any number of product collars carrying the labeled ends along their
+tracks at any of the windows.
+\end{lemma}
+
+\begin{proof}
+In the parent, thicken the union of the cut and all the split disks.
+More explicitly, take a thin outside collar of each split disk, so that
+the cut passes through the collar at two unmarked gaps and the incident
+edges run radially through it. Join the resulting enlarged disks by thin
+rectangular strips about the remaining portions of the cut. Each strip
+attaches at two short unmarked intervals and meets the diagram just in
+the transverse strands. All this is possible by finiteness and local
+transversality. For $t=0$ simply take an annular collar of the cut.
+
+The neighborhood is an annulus: the enlarged disks serve as rectangles
+with the two attachment intervals as short sides, and all rectangles
+are joined in a single cycle on an oriented sphere. In a disk rectangle,
+the two long sides follow the two half-rims. Its inner window with the
+radial tracks is the split rectangle of Figure~\ref{fig:join}, by
+parametrizing the rim and its collar in cyclic order. The complement
+on either side is the notched disk with a thin boundary collar removed,
+and with the ends shortened correspondingly. This proves the inverse
+description, including the placement of any disconnected parts.
+
+More generally, a collar with disjoint spanning tracks can be matched to
+the product model with the prescribed boundary maps if the labels agree
+and the maps have compatible orientations. Cut along the tracks and
+extend the boundary maps over the resulting rectangles, using the same
+map on both copies of any cut edge. With no tracks one may add one
+auxiliary track first. This proves the last assertion and explains why
+even a twist of a whole collar causes no ambiguity in the abstract
+sphere with diagram.
+\end{proof}

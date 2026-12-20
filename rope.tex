@@ -1,0 +1,178 @@
+\section{From the carrier to a thick knot}\label{sec:smooth}
+
+Take a spherical diagram with $n\ge1$ crossings of the given knot and
+no windows. Use $m=n$ and a cube of side $(An)^{1/3}$ in
+Proposition~\ref{prop:packing}. We explain first why its polygonal
+resolution has the right knot type, and then why the metric estimates
+give the normal radius uniformly.
+
+\paragraph{Knot type.}
+The carrier is a PL embedded 2-sphere. By the polyhedral Schoenflies
+theorem in dimension three \cite{Moise} it is unknotted. In detail,
+both complementary closures in the one-point compactification are
+PL balls. Take as the standard diagram sphere the boundary of a large
+box with the whole original diagram on its top face and overpasses on
+the outside. Identify this oriented sphere with the carrier, matching
+the diagrams. This may be done piecewise linearly: match the crossing
+disks and edge strips, then extend over the complementary regions. At
+each crossing match small flat parallelograms affinely, carrying the two
+straight crossing lines and the overpass label to their counterparts.
+
+Extend on small prisms over these parallelograms, scaling the signed
+normal coordinate by a positive factor, with positive sign on the
+outside. On each sphere take the prisms disjoint and meeting the sphere
+just in their middle sections. The extension over the two remaining
+regions is now by coning: each is a PL ball. Indeed, on each side we
+replaced disjoint parallelograms by the other five faces of the
+corresponding half-prisms, so the new boundary is again a polyhedral
+2-sphere and Schoenflies applies. The resulting homeomorphism of the
+one-point compactification preserves ambient orientation.
+
+For clarity, use triangular lifts with positive peak on the overpass
+and negative on the underpass. For this topological comparison only,
+shrink their supports and heights into the interiors of the prisms by
+ambient isotopy in the protected balls. Scale a concentric inner ball
+containing both lifts by a small positive factor, interpolating the
+radial coordinate linearly out to the fixed boundary. The strands in
+the intervening shell are straight radii. The inverse homeomorphism
+then gives exactly a resolution of the original diagram on the box.
+All subsequent metric estimates use the \emph{unshrunk} polygon.
+Only the \emph{final} sphere has to be straightened.
+No intermediate tangle has to be planar relative to its box boundary.
+
+Here is a detail about working in $\R^3$. The exterior extension may
+fix infinity, by moving an interior point of a PL ball while fixing its
+boundary. It may even be taken to be the identity near infinity. In a
+PL chart there, disjoint from both knots, take a point near infinity
+where the map is affine in that chart. Pre- and postcompose by local
+translations taking infinity to the point and its image back to infinity.
+The germ is now linear with positive determinant. Correct it by the
+inverse linear germ. These local changes can be supported in the chart:
+cut off the constant translation fields and the linear field of a smooth
+path from the identity in $\mathrm{GL}^+(3,\R)$ outside a smaller region.
+The Alexander trick on the complementary ball now gives ambient isotopy.
+
+\paragraph{Metric input.}
+Write $\gamma$ for the resolved polygon in periodic arclength $s$, with
+period $\ell_0>0$. Write $d(s,t)$ for shorter parameter distance.
+Condition (S) gives the local charts of \texttt{Diao.Cover}: lift the
+directed arc through $\gamma(s)$ to an interval $[l,r]$ containing $s$,
+with $r<l+\ell_0$. Every $t$ such that $|\gamma(t)-\gamma(s)|<\delta$
+has a translate by a period in that interval. This uses embeddedness
+of the polygon. Integration gives the projection bound on all subarcs.
+Consequently we have the following estimates (\texttt{Diao.Control}):
+\begin{itemize}
+\item $\gamma$ is periodic of period $\ell_0$ and 1-Lipschitz on $\R$.
+\item If $\delta/2\le t-s\le\ell_0/2$, then
+      $|\gamma(t)-\gamma(s)|\ge a\delta/2$. Indeed, if the chord is
+      shorter than $\delta$, it spans a directed arc of length at least
+      $d(s,t)=t-s$, so projection gives the bound.
+\item On any interval in $\R$ of length less than $\delta$, one unit
+      vector $e$ works for every pair $u\le v$ in the interval:
+      $\langle e,\gamma(v)-\gamma(u)\rangle\ge a(v-u)$. Indeed the entire
+      image stays within $\delta$ of the starting point. The interval
+      cannot cross the gap between successive translates of its chart.
+\end{itemize}
+
+\begin{lemma}\label{lem:smooth}
+Under these conditions $\gamma$ is ambient isotopic to a regular
+$C^{1,1}$ circle $f$ in its convex hull with $\ell(f)\le\ell_0$ and
+normal radius bounded below just in terms of $a,\delta$.
+\end{lemma}
+
+\begin{proof}
+Put $\varepsilon=a\delta/32$. Take a moving average on the periodic lift:
+\[
+       f(s)=\frac1\varepsilon\int_0^\varepsilon\gamma(s+u)\,du,\qquad
+       \gamma_r=(1-r)\gamma+r f,\qquad 0\le r\le1.
+\]
+We have $\|f-\gamma\|_\infty\le\varepsilon$ and $f$ lies in the convex
+hull. By the fundamental theorem of calculus and the metric input,
+\[
+ f'(s)=\frac{\gamma(s+\varepsilon)-\gamma(s)}{\varepsilon},\qquad
+ a\le |f'(s)|\le1,\qquad \operatorname{Lip}(f')\le K_0:=2/\varepsilon.
+\]
+
+For $d=d(s,t)\le\delta/2$, take the shorter interval on the lift, say
+$s\le t=s+d$. One vector $e$ on $[s,t+\varepsilon]$ works for every
+shifted chord from $s+u$ to $t+u$ for $0\le u\le\varepsilon$.
+Averaging and taking the convex combination gives
+\begin{equation}\label{eq:short}
+                |\gamma_r(t)-\gamma_r(s)|\ge a d.
+\end{equation}
+For $d\ge\delta/2$ the original chord has length at least $a\delta/2$
+and hence
+\begin{equation}\label{eq:long}
+      |\gamma_r(t)-\gamma_r(s)|\ge a\delta/2-2\varepsilon>a\delta/4.
+\end{equation}
+
+We give an explicit ambient isotopy. On $\gamma_r$ prescribe the
+displacement $v(\gamma_r(s))=f(s)-\gamma(s)$. This is $2/a$-Lipschitz
+as a function of the spatial point: for short intervals use
+\eqref{eq:short} and the parameter Lipschitz constant 2, for long ones
+use \eqref{eq:long} and $|v|\le\varepsilon$. Extend each coordinate by
+\[
+ V_{r,i}(x)=\min_s \big(v_i(\gamma_r(s))+(2/a)|x-\gamma_r(s)|\big).
+\]
+By the Lipschitz bound the extension agrees on the curve. Choose an
+integer $N>2\sqrt{3}/a$ so $V_r/N$ is a strict contraction. For
+$j=0,\ldots,N-1$ use the maps
+\[
+        x\longmapsto x+\frac{t}{N}V_{j/N}(x),\qquad 0\le t\le1.
+\]
+Each is a homeomorphism with inverse jointly continuous in $(t,y)$:
+solve $x=y-(t/N)V_{j/N}(x)$ by contraction, with the distance from any
+trial point to the fixed point bounded by its residual divided by
+$1-2\sqrt{3}/(aN)$. Compose in order at the same $t$. At zero this is
+the identity; at one each factor takes $\gamma_{j/N}$ pointwise to
+$\gamma_{(j+1)/N}$, so the composition takes $\gamma$ to $f$.
+
+Finally choose
+\[
+         \rho=\min\{a\delta/16,\ a^2\varepsilon/4\}>0.
+\]
+If closed normal disks of radius $\rho$ meet at $P$ for distinct $s,t$,
+then $w=f(t)-f(s)$ has $|w|\le2\rho$, so $0<d<\delta/2$ by
+\eqref{eq:long}. Put $u_s=P-f(s)$, $u_t=P-f(t)$, so $w=u_s-u_t$.
+For the signed shorter increment $\Delta$ from $s$ to $t$, integrating
+the Lipschitz bound on $f'$ from either endpoint yields
+\[
+       |w-\Delta f'(s)|,\ |w-\Delta f'(t)|\le K_0 d^2/2.
+\]
+Use orthogonality of the two normal vectors to their own tangents:
+\[
+ a^2 d^2\le |w|^2
+ =\langle w-\Delta f'(s),u_s\rangle-
+   \langle w-\Delta f'(t),u_t\rangle
+ \le \rho K_0 d^2 < a^2 d^2.
+\]
+Thus $(s,u)\mapsto f(s)+u$ is injective on the closed normal disk bundle
+over $\R/\ell_0\mathbb Z$. Its domain is a closed subset of the product
+of the parameter circle and the closed $\rho$-ball. Compactness gives
+an embedded closed tube, hence $\tau(f)\ge\rho$. The supremum is finite:
+at a point farthest from $f(0)$ the chord to $f(0)$ is normal by
+differentiation of squared distance. A larger radius than this chord
+length would cover $f(0)$ twice.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Set $B=A^{1/3}$ and $b=\rho$. To bound length, take just the samples
+$\gamma(k\delta/2)$ for $k=0,\ldots,\lfloor\ell_0/\delta\rfloor$.
+They are all in the first half-period, so distinct samples have distance
+at least $a\delta/2$. Use half-open grid cells of side $c=a\delta/8$,
+aligning the grid origin with a corner of the cube. No two samples fit
+in one cell, even allowing for its diagonal. Thus
+\[
+ \ell_0/\delta < \lfloor\ell_0/\delta\rfloor+1
+ \le (\lfloor Bn^{1/3}/c\rfloor+1)^3\le (B/c+1)^3 n.
+\]
+Take a diagram with $n=\crn(K)>0$. Our $C^{1,1}$ representative is
+admissible for the infimum, and
+\[
+   \Rop(K)\le\frac{\ell(f)}{\tau(f)}\le\frac{\ell_0}{\rho}\le
+              \underbrace{\frac{\delta}{\rho}(B/c+1)^3}_{C}\,\crn(K).
+\]
+All constants are independent of the diagram. In particular no sequence
+of nontrivial knots has unbounded ratio. The constant is not intended
+to be numerically useful.
+\end{proof}
